@@ -19,10 +19,43 @@
     --rouge: #f4212e;
     --vert: #00ba7c;
     --orange: #ffad1f;
+    /* couleurs qui changent selon le thème (valeurs du thème sombre) */
+    --voile: rgba(0, 0, 0, .65);
+    --voile-fort: rgba(0, 0, 0, .75);
+    --voile-nav: rgba(0, 0, 0, .92);
+    --survol-doux: rgba(255, 255, 255, .03);
+    --gris-bordure: #536471;
+    --gris-texte: #eff3f4;
+    --erreur-texte: #ff7a83;
+    --succes-texte: #3ddba1;
+    --neutre-texte: #a3a8ad;
     --police: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --largeur-nav: 275px;
     --largeur-colonne: 600px;
     --largeur-droite: 350px;
+}
+
+/* Thème clair : actif quand <html data-theme="light"> (choisi via src/traitement/Theme.php) */
+html[data-theme="light"] {
+    color-scheme: light;
+    --fond: #ffffff;
+    --texte: #0f1419;
+    --texte-doux: #536471;
+    --bordure: #cfd9de;
+    --survol: rgba(15, 20, 25, .1);
+    --surface: #f7f9f9;
+    --bleu: #0b78c4;
+    --bleu-fonce: #0a68a8;
+    --orange: #b86e00;
+    --voile: rgba(255, 255, 255, .75);
+    --voile-fort: rgba(255, 255, 255, .8);
+    --voile-nav: rgba(255, 255, 255, .92);
+    --survol-doux: rgba(15, 20, 25, .03);
+    --gris-bordure: #cfd9de;
+    --gris-texte: #0f1419;
+    --erreur-texte: #b3121d;
+    --succes-texte: #047857;
+    --neutre-texte: #536471;
 }
 
 /* ---------- 2. Base ---------- */
@@ -168,7 +201,7 @@ strong { font-weight: 700; }
     top: 0;
     z-index: 5;
     padding: 14px 16px;
-    background: rgba(0, 0, 0, .65);
+    background: var(--voile);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--bordure);
@@ -221,7 +254,7 @@ strong { font-weight: 700; }
 .bloc ul { margin: 0; padding-left: 18px; }
 .carte h3 { margin: 0 0 4px; }
 .carte h3 a { color: var(--texte); }
-.carte:hover { background: rgba(255, 255, 255, .03); }
+.carte:hover { background: var(--survol-doux); }
 .publication .meta { margin-bottom: 8px; }
 .publication .meta strong { color: var(--texte); }
 
@@ -235,7 +268,7 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; background: tra
 table[border] { border: 0; }
 th, td { text-align: left; padding: 12px 10px; border: 0; border-bottom: 1px solid var(--bordure); vertical-align: top; }
 th { color: var(--texte-doux); font-size: 13px; font-weight: 700; white-space: nowrap; }
-tr:hover td { background: rgba(255, 255, 255, .03); }
+tr:hover td { background: var(--survol-doux); }
 .defilement { overflow-x: auto; }
 
 /* ---------- 6. Formulaires ---------- */
@@ -294,7 +327,7 @@ button, .btn, .bouton, input[type=submit] {
     transition: background .15s;
 }
 button:hover, .btn:hover, .bouton:hover, input[type=submit]:hover { background: var(--bleu-fonce); text-decoration: none; }
-button.gris, .bouton.gris, .btn.gris { background: transparent; border-color: #536471; color: #eff3f4; }
+button.gris, .bouton.gris, .btn.gris { background: transparent; border-color: var(--gris-bordure); color: var(--gris-texte); }
 button.gris:hover, .bouton.gris:hover, .btn.gris:hover { background: var(--survol); }
 button.vert { background: var(--vert); }
 button.vert:hover { background: #00a56d; }
@@ -309,8 +342,8 @@ button.petit, .bouton.petit { min-height: 30px; padding: 4px 14px; font-size: 14
     border: 1px solid;
     margin-bottom: 16px;
 }
-.erreur, .message.erreur { background: rgba(244, 33, 46, .1); border-color: rgba(244, 33, 46, .45); color: #ff7a83; }
-.succes, .message.ok { background: rgba(0, 186, 124, .1); border-color: rgba(0, 186, 124, .45); color: #3ddba1; }
+.erreur, .message.erreur { background: rgba(244, 33, 46, .1); border-color: rgba(244, 33, 46, .45); color: var(--erreur-texte); }
+.succes, .message.ok { background: rgba(0, 186, 124, .1); border-color: rgba(0, 186, 124, .45); color: var(--succes-texte); }
 
 .badge {
     display: inline-block;
@@ -323,9 +356,9 @@ button.petit, .bouton.petit { min-height: 30px; padding: 4px 14px; font-size: 14
     white-space: nowrap;
 }
 .badge.attente { background: rgba(255, 173, 31, .15); color: var(--orange); }
-.badge.valide  { background: rgba(0, 186, 124, .15); color: #3ddba1; }
-.badge.refuse  { background: rgba(244, 33, 46, .15); color: #ff7a83; }
-.badge.neutre  { background: rgba(113, 118, 123, .25); color: #a3a8ad; }
+.badge.valide  { background: rgba(0, 186, 124, .15); color: var(--succes-texte); }
+.badge.refuse  { background: rgba(244, 33, 46, .15); color: var(--erreur-texte); }
+.badge.neutre  { background: rgba(113, 118, 123, .25); color: var(--neutre-texte); }
 
 .pastille {
     display: inline-block;
@@ -361,7 +394,7 @@ button.petit, .bouton.petit { min-height: 30px; padding: 4px 14px; font-size: 14
     align-items: center;
     gap: 6px 16px;
     padding: 8px 20px;
-    background: rgba(0, 0, 0, .75);
+    background: var(--voile-fort);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--bordure);
@@ -431,7 +464,7 @@ button.petit, .bouton.petit { min-height: 30px; padding: 4px 14px; font-size: 14
         height: auto;
         flex-direction: row;
         padding: 0 0 env(safe-area-inset-bottom, 0px);
-        background: rgba(0, 0, 0, .92);
+        background: var(--voile-nav);
         -webkit-backdrop-filter: blur(12px);
         backdrop-filter: blur(12px);
         border-top: 1px solid var(--bordure);

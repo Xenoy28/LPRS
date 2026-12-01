@@ -21,6 +21,8 @@ if (!function_exists('icone_x')) {
             'contact'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
             'admin'     => '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
             'sortie'    => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+            'soleil'    => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+            'lune'      => '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
         ];
         return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' . ($formes[$nom] ?? '') . '</svg>';
     }
@@ -60,9 +62,10 @@ if ($connecte) {
 $xLibelleRole = ['etudiant' => 'Étudiant', 'alumni' => 'Alumni', 'partenaire' => 'Partenaire',
                  'professeur' => 'Professeur', 'gestionnaire' => 'Gestionnaire'];
 $xCss = 'assets/css/style.css?v=' . (int)@filemtime(__DIR__ . '/../../assets/css/style.css');
+$xClair = ($_COOKIE['lprs-theme'] ?? '') === 'light';
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr"<?= $xClair ? ' data-theme="light"' : '' ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,6 +90,9 @@ $xCss = 'assets/css/style.css?v=' . (int)@filemtime(__DIR__ . '/../../assets/css
                     <?= icone_x($xLien[3]) ?><span class="x-lien-texte"><?= h($xLien[2]) ?></span>
                 </a>
             <?php endforeach; ?>
+                        <a class="x-lien" href="src/traitement/Theme.php?t=<?= $xClair ? 'dark' : 'light' ?>">
+                <?= icone_x($xClair ? 'lune' : 'soleil') ?><span class="x-lien-texte"><?= $xClair ? 'Mode sombre' : 'Mode clair' ?></span>
+            </a>
         </nav>
 
         <?php if ($connecte): ?>

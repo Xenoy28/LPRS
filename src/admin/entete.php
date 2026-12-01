@@ -1,4 +1,5 @@
 <?php
+$xClair = ($_COOKIE['lprs-theme'] ?? '') === 'light';
 $pageCourante = basename($_SERVER['SCRIPT_NAME']);
 $menu = [
     'dashboard.php'     => 'Tableau de bord',
@@ -13,7 +14,7 @@ $menu = [
 $nbAttente = (int)$bdd->query("SELECT COUNT(*) FROM utilisateur WHERE statut_validation = 'En attente'")->fetchColumn();
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr"<?= $xClair ? ' data-theme="light"' : '' ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,6 +34,7 @@ $nbAttente = (int)$bdd->query("SELECT COUNT(*) FROM utilisateur WHERE statut_val
             </a>
         <?php endforeach; ?>
     </nav>
+    <a class="quitter" href="../traitement/Theme.php?t=<?= $xClair ? 'dark' : 'light' ?>"><?= $xClair ? 'Mode sombre' : 'Mode clair' ?></a>
     <span class="utilisateur"><?= e($adminConnecte['prenom'] . ' ' . $adminConnecte['nom']) ?></span>
     <a class="quitter" href="../traitement/Logout.php">Déconnexion</a>
 </header>
