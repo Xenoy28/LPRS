@@ -19,13 +19,13 @@ class CanalRepository
         return array_map(function ($l) { return new Canal($l); }, $r->fetchAll(PDO::FETCH_ASSOC));
     }
 
-    public function tous()
+    public function liste()
     {
         return $this->lire('SELECT c.*, (SELECT COUNT(*) FROM post p WHERE p.id_canal = c.id_canal) AS nb_posts
             FROM canal_forum c ORDER BY c.id_canal');
     }
 
-    public function parId($id)
+    public function getById($id)
     {
         return $this->lire('SELECT * FROM canal_forum WHERE id_canal = ?', [$id])[0] ?? null;
     }

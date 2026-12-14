@@ -12,7 +12,7 @@ class ReponseRepository
         $this->bdd = (new Bdd())->getConnexionBdd();
     }
 
-    public function listerParPost($idPost)
+    public function listeParPost($idPost)
     {
         $r = $this->bdd->prepare("SELECT r.*, COALESCE(CONCAT(u.prenom, ' ', u.nom), 'Ancien membre') AS auteur, u.type_profil
             FROM reponse r LEFT JOIN utilisateur u ON u.id_utilisateur = r.id_utilisateur

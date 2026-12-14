@@ -62,7 +62,7 @@ switch ($action) {
             'elements_requis' => champ('elements_requis'),
         ]);
 
-        if ($e->titre === '' || $e->type_evenement === '' || $e->description === '' || $e->lieu === '' || !$debut) {
+        if ($e->getTitre() === '' || $e->getTypeEvenement() === '' || $e->getDescription() === '' || $e->getLieu() === '' || !$debut) {
             retour($retourErreur, 'Le titre, le type, la description, le lieu et la date de début sont obligatoires.', 'erreur');
         }
         if (champ('date_fin') !== '' && (!$fin || $fin < $debut)) {
@@ -74,7 +74,7 @@ switch ($action) {
 
         if ($action === 'creer') {
             $id = $repo->creer($e, $idUser);
-            $message = $repo->getById($id)->publie
+            $message = $repo->getById($id)->getPublie()
                 ? 'Événement créé et publié.'
                 : 'Événement créé. Il sera publié dès qu\'un professeur sera ajouté aux organisateurs.';
             retour('evenement&id=' . $id, $message);
@@ -102,16 +102,16 @@ switch ($action) {
 
     case 'inscrire':
         $e = $repo->getById($idEvenement);
-        if (!$e || !$e->publie) {
+        if (!$e || !$e->getPublie()) {
             retour('evenements', 'Événement introuvable.', 'erreur');
         }
-        if (strtotime($e->date_debut) < time()) {
+        if (strtotime($e->getDateDebut()) < time()) {
             retour('evenement&id=' . $idEvenement, 'Cet événement est déjà commencé ou terminé.', 'erreur');
         }
         if ($repo->inscription($idEvenement, $idUser)) {
             retour('evenement&id=' . $idEvenement, 'Vous êtes déjà inscrit à cet événement.', 'erreur');
         }
-        if ($e->nombre_places !== null && $e->places_prises >= $e->nombre_places) {
+        if ($e->getNombrePlaces() !== null && $e->getPlacesPrises() >= $e->getNombrePlaces()) {
             retour('evenement&id=' . $idEvenement, 'Il n\'y a plus de place disponible.', 'erreur');
         }
         $repo->inscrire($idEvenement, $idUser);
