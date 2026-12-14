@@ -1,7 +1,5 @@
 <?php
 
-use repository\EntrepriseRepository;
-
 require_once __DIR__ . '/../garde.php';
 require_once __DIR__ . '/../repository/OffreRepository.php';
 require_once __DIR__ . '/../repository/EntrepriseRepository.php';
@@ -50,20 +48,20 @@ switch ($action) {
             'profil_cible' => champ('profil_cible'),
         ]);
 
-        if ($o->titre === '' || $o->description === '' || $o->missions === '') {
+        if ($o->getTitre() === '' || $o->getDescription() === '' || $o->getMissions() === '') {
             retour($retourErreur, 'Le titre, la description et les missions sont obligatoires.', 'erreur');
         }
-        if (!in_array($o->type_offre, OffreRepository::TYPES)) {
+        if (!in_array($o->getTypeOffre(), OffreRepository::TYPES)) {
             retour($retourErreur, 'Type d\'offre invalide.', 'erreur');
         }
-        if (!isset(OffreRepository::CIBLES[$o->profil_cible])) {
+        if (!isset(OffreRepository::CIBLES[$o->getProfilCible()])) {
             retour($retourErreur, 'Public visé invalide.', 'erreur');
         }
-        if ($o->salaire !== null && (!is_numeric($o->salaire) || $o->salaire < 0)) {
+        if ($o->getSalaire() !== null && (!is_numeric($o->getSalaire()) || $o->getSalaire() < 0)) {
             retour($retourErreur, 'Le salaire doit être un nombre positif.', 'erreur');
         }
         // l'offre est publiée au nom d'une entreprise dont on fait partie
-        if (!$entreprises->estMembre($o->id_entreprise, $idUser)) {
+        if (!$entreprises->estMembre($o->getIdEntreprise(), $idUser)) {
             retour($retourErreur, 'Choisissez une de vos entreprises (rattachez-vous d\'abord à une fiche entreprise).', 'erreur');
         }
 
@@ -73,7 +71,7 @@ switch ($action) {
         }
 
         $existante = $repo->getById($idOffre);
-        if (!$existante || (int)$existante->id_auteur !== (int)$idUser) {
+        if (!$existante || (int)$existante->getIdAuteur() !== (int)$idUser) {
             retour('offres', 'Seul l\'auteur peut modifier l\'offre.', 'erreur');
         }
         $repo->modifier($o);
@@ -81,7 +79,7 @@ switch ($action) {
 
     case 'etat':
         $offre = $repo->getById($idOffre);
-        if (!$offre || (int)$offre->id_auteur !== (int)$idUser) {
+        if (!$offre || (int)$offre->getIdAuteur() !== (int)$idUser) {
             retour('offres', 'Seul l\'auteur peut bloquer ou rouvrir l\'offre.', 'erreur');
         }
         $etat = ($_POST['etat'] ?? '') === 'Ouverte' ? 'Ouverte' : 'Clôturée';

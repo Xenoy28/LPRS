@@ -35,8 +35,8 @@ class EvenementRepository
     {
         $this->bdd->prepare('INSERT INTO evenement (titre, type_evenement, description, date_debut, date_fin, lieu, nombre_places, elements_requis)
                              VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-            ->execute([$e->titre, $e->type_evenement, $e->description, $e->date_debut, $e->date_fin, $e->lieu,
-                $e->nombre_places, $e->elements_requis]);
+            ->execute([$e->getTitre(), $e->getTypeEvenement(), $e->getDescription(), $e->getDateDebut(), $e->getDateFin(), $e->getLieu(),
+                $e->getNombrePlaces(), $e->getElementsRequis()]);
         $id = (int)$this->bdd->lastInsertId();
         $this->ajouterOrganisateur($id, $idCreateur);
         return $id;
@@ -124,8 +124,8 @@ class EvenementRepository
     {
         $this->bdd->prepare('UPDATE evenement SET titre = ?, type_evenement = ?, description = ?, date_debut = ?, date_fin = ?,
                              lieu = ?, nombre_places = ?, elements_requis = ? WHERE id_evenement = ?')
-            ->execute([$e->titre, $e->type_evenement, $e->description, $e->date_debut, $e->date_fin, $e->lieu,
-                $e->nombre_places, $e->elements_requis, $e->id_evenement]);
+            ->execute([$e->getTitre(), $e->getTypeEvenement(), $e->getDescription(), $e->getDateDebut(), $e->getDateFin(), $e->getLieu(),
+                $e->getNombrePlaces(), $e->getElementsRequis(), $e->getIdEvenement()]);
     }
 
     public function ajouterOrganisateur($idEvenement, $idUtilisateur)

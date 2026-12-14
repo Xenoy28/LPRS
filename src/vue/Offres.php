@@ -1,7 +1,5 @@
 <?php
 
-use repository\CandidatureRepository;
-
 require_once __DIR__ . '/../repository/OffreRepository.php';
 require_once __DIR__ . '/../repository/CandidatureRepository.php';
 $repo = new OffreRepository();
@@ -38,11 +36,11 @@ require __DIR__ . '/_entete.php';
     <tr><th>Titre</th><th>Entreprise</th><th>Type</th><th>Lieu</th><th>Publiée le</th></tr>
     <?php foreach ($offres as $o): ?>
         <tr>
-            <td><a href="index.php?page=offre&id=<?= (int)$o->id_offre ?>"><?= h($o->titre) ?></a></td>
-            <td><?= h($o->entreprise_nom) ?></td>
-            <td><?= h($o->type_offre) ?></td>
-            <td><?= h($o->lieu) ?></td>
-            <td><?= h($o->date_publication) ?></td>
+            <td><a href="index.php?page=offre&id=<?= (int)$o->getIdOffre() ?>"><?= h($o->getTitre()) ?></a></td>
+            <td><?= h($o->getEntrepriseNom()) ?></td>
+            <td><?= h($o->getTypeOffre()) ?></td>
+            <td><?= h($o->getLieu()) ?></td>
+            <td><?= h($o->getDatePublication()) ?></td>
         </tr>
     <?php endforeach; ?>
     <?php if (!$offres): ?><tr><td colspan="5">Aucune offre ouverte.</td></tr><?php endif; ?>
@@ -54,11 +52,11 @@ require __DIR__ . '/_entete.php';
         <tr><th>Titre</th><th>Entreprise</th><th>Auteur</th><th>État</th><th></th></tr>
         <?php foreach ($mesOffres as $o): ?>
             <tr>
-                <td><a href="index.php?page=offre&id=<?= (int)$o->id_offre ?>"><?= h($o->titre) ?></a></td>
-                <td><?= h($o->entreprise_nom) ?></td>
-                <td><?= h($o->auteur_prenom . ' ' . $o->auteur_nom) ?></td>
-                <td><?= h($o->etat) ?></td>
-                <td><?php if ((int)$o->id_auteur === (int)$_SESSION['user_id']): ?><a href="index.php?page=candidatures&id=<?= (int)$o->id_offre ?>">Candidatures</a><?php endif; ?></td>
+                <td><a href="index.php?page=offre&id=<?= (int)$o->getIdOffre() ?>"><?= h($o->getTitre()) ?></a></td>
+                <td><?= h($o->getEntrepriseNom()) ?></td>
+                <td><?= h($o->getAuteurPrenom() . ' ' . $o->getAuteurNom()) ?></td>
+                <td><?= h($o->getEtat()) ?></td>
+                <td><?php if ((int)$o->getIdAuteur() === (int)$_SESSION['user_id']): ?><a href="index.php?page=candidatures&id=<?= (int)$o->getIdOffre() ?>">Candidatures</a><?php endif; ?></td>
             </tr>
         <?php endforeach; ?>
         <?php if (!$mesOffres): ?><tr><td colspan="5">Aucune offre.</td></tr><?php endif; ?>
@@ -69,8 +67,8 @@ require __DIR__ . '/_entete.php';
     <h2>Mes candidatures</h2>
     <ul>
         <?php foreach ($mesCandidatures as $c): ?>
-            <li><a href="index.php?page=offre&id=<?= (int)$c->id_offre ?>"><?= h($c->offre_titre) ?></a>
-                — <?= $c->statut === 'Refusée' ? 'non retenue' : h($c->statut) ?> (<?= h($c->date_candidature) ?>)</li>
+            <li><a href="index.php?page=offre&id=<?= (int)$c->getIdOffre() ?>"><?= h($c->getOffreTitre()) ?></a>
+                — <?= $c->getStatut() === 'Refusée' ? 'non retenue' : h($c->getStatut()) ?> (<?= h($c->getDateCandidature()) ?>)</li>
         <?php endforeach; ?>
         <?php if (!$mesCandidatures): ?><li>Aucune candidature.</li><?php endif; ?>
     </ul>

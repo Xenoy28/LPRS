@@ -1,36 +1,35 @@
 <?php
 
-namespace repository;
-
-use Bdd;
-use modele\Entreprise;
-use PDO;
-
 require_once __DIR__ . '/../bdd/Bdd.php';
 require_once __DIR__ . '/../modele/Entreprise.php';
 
 class EntrepriseRepository
 {
-private $bdd;
-public function __construct(){
-    $this->bdd = (new Bdd())->getConnexionBdd();
-}
+    private $bdd;
 
-// "https://www.Exemple.fr/" et "exemple.fr" doivent donner la même valeur (contrôle des doublons)
-public static function normaliserSite($url){
-    $u = strtolower(trim($url));
-    $u = preg_replace('#^https?://#', '', $u);
-    $u = preg_replace('#^www\.#', '', $u);
-    return rtrim($u, '/');
-}
+    public function __construct()
+    {
+        $this->bdd = (new Bdd())->getConnexionBdd();
+    }
+
+    // "https://www.Exemple.fr/" et "exemple.fr" doivent donner la même valeur (contrôle des doublons)
+    public static function normaliserSite($url)
+    {
+        $u = strtolower(trim($url));
+        $u = preg_replace('#^https?://#', '', $u);
+        $u = preg_replace('#^www\.#', '', $u);
+        return rtrim($u, '/');
+    }
+
     /* ---------- CREATE ---------- */
     public function creer(Entreprise $e)
     {
         $this->bdd->prepare('INSERT INTO entreprise (nom, adresse, code_postal, ville, site_web, secteur_activite, description)
                              VALUES (?, ?, ?, ?, ?, ?, ?)')
-            ->execute([$e->nom, $e->adresse, $e->code_postal, $e->ville, $e->site_web, $e->secteur_activite, $e->description]);
+            ->execute([$e->getNom(), $e->getAdresse(), $e->getCodePostal(), $e->getVille(), $e->getSiteWeb(), $e->getSecteurActivite(), $e->getDescription()]);
         return (int)$this->bdd->lastInsertId();
     }
+
     /* ---------- READ ---------- */
     public function getById($id)
     {
@@ -88,8 +87,8 @@ public static function normaliserSite($url){
     {
         $this->bdd->prepare('UPDATE entreprise SET nom = ?, adresse = ?, code_postal = ?, ville = ?, site_web = ?,
                              secteur_activite = ?, description = ? WHERE id_entreprise = ?')
-            ->execute([$e->nom, $e->adresse, $e->code_postal, $e->ville, $e->site_web, $e->secteur_activite,
-                $e->description, $e->id_entreprise]);
+            ->execute([$e->getNom(), $e->getAdresse(), $e->getCodePostal(), $e->getVille(), $e->getSiteWeb(), $e->getSecteurActivite(),
+                $e->getDescription(), $e->getIdEntreprise()]);
     }
 
     // rattachement d'un utilisateur à une entreprise (ou mise à jour de son poste)

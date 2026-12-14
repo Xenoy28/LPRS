@@ -1,7 +1,5 @@
 <?php
 
-use repository\EntrepriseRepository;
-
 require_once __DIR__ . '/../repository/EntrepriseRepository.php';
 $repo = new EntrepriseRepository();
 $q = trim($_GET['q'] ?? '');
@@ -21,31 +19,31 @@ require __DIR__ . '/_entete.php';
     <?php endif; ?>
     <ul>
         <?php foreach ($mesEntreprises as $e): ?>
-            <li><a href="index.php?page=entreprise&id=<?= (int)$e->id_entreprise ?>"><?= h($e->nom) ?></a> (<?= h($e->poste) ?>)</li>
+            <li><a href="index.php?page=entreprise&id=<?= (int)$e->getIdEntreprise() ?>"><?= h($e->getNom()) ?></a> (<?= h($e->getPoste()) ?>)</li>
         <?php endforeach; ?>
     </ul>
     <p><a href="index.php?page=entreprise_form">Créer une fiche entreprise</a></p>
 <?php endif; ?>
 
-<h2>Toutes les entreprises</h2>
-<form method="get" action="index.php">
-    <input type="hidden" name="page" value="entreprises">
-    <input type="text" name="q" value="<?= h($q) ?>" placeholder="Nom de l'entreprise">
-    <button type="submit">Rechercher</button>
-</form>
+    <h2>Toutes les entreprises</h2>
+    <form method="get" action="index.php">
+        <input type="hidden" name="page" value="entreprises">
+        <input type="text" name="q" value="<?= h($q) ?>" placeholder="Nom de l'entreprise">
+        <button type="submit">Rechercher</button>
+    </form>
 
-<table border="1" cellpadding="4">
-    <tr><th>Nom</th><th>Ville</th><th>Secteur</th><th>Site web</th><th>Membres</th></tr>
-    <?php foreach ($entreprises as $e): ?>
-        <tr>
-            <td><a href="index.php?page=entreprise&id=<?= (int)$e->id_entreprise ?>"><?= h($e->nom) ?></a></td>
-            <td><?= h($e->ville) ?></td>
-            <td><?= h($e->secteur_activite) ?></td>
-            <td><?= h($e->site_web) ?></td>
-            <td><?= (int)$e->nombre_membres ?></td>
-        </tr>
-    <?php endforeach; ?>
-    <?php if (!$entreprises): ?><tr><td colspan="5">Aucune entreprise.</td></tr><?php endif; ?>
-</table>
+    <table border="1" cellpadding="4">
+        <tr><th>Nom</th><th>Ville</th><th>Secteur</th><th>Site web</th><th>Membres</th></tr>
+        <?php foreach ($entreprises as $e): ?>
+            <tr>
+                <td><a href="index.php?page=entreprise&id=<?= (int)$e->getIdEntreprise() ?>"><?= h($e->getNom()) ?></a></td>
+                <td><?= h($e->getVille()) ?></td>
+                <td><?= h($e->getSecteurActivite()) ?></td>
+                <td><?= h($e->getSiteWeb()) ?></td>
+                <td><?= (int)$e->getNombreMembres() ?></td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (!$entreprises): ?><tr><td colspan="5">Aucune entreprise.</td></tr><?php endif; ?>
+    </table>
 
 <?php require __DIR__ . '/_pied.php'; ?>

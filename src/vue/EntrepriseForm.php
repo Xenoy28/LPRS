@@ -1,8 +1,5 @@
 <?php
 
-use modele\Entreprise;
-use repository\EntrepriseRepository;
-
 require_once __DIR__ . '/../repository/EntrepriseRepository.php';
 $repo = new EntrepriseRepository();
 $id = (int)($_GET['id'] ?? 0);
@@ -20,13 +17,13 @@ require __DIR__ . '/_entete.php';
 <form method="post" action="src/traitement/Entreprise.php">
     <input type="hidden" name="action" value="<?= $id ? 'modifier' : 'creer' ?>">
     <input type="hidden" name="id_entreprise" value="<?= $id ?>">
-    <p>Nom <input type="text" name="nom" value="<?= h($e->nom) ?>" required></p>
-    <p>Adresse <input type="text" name="adresse" value="<?= h($e->adresse) ?>" required></p>
-    <p>Code postal <input type="text" name="code_postal" value="<?= h($e->code_postal) ?>"></p>
-    <p>Ville <input type="text" name="ville" value="<?= h($e->ville) ?>"></p>
-    <p>Site web (contrôle des doublons) <input type="text" name="site_web" value="<?= h($e->site_web) ?>" required></p>
-    <p>Secteur d'activité <input type="text" name="secteur_activite" value="<?= h($e->secteur_activite) ?>"></p>
-    <p>Description <textarea name="description"><?= h($e->description) ?></textarea></p>
+    <p>Nom <input type="text" name="nom" value="<?= h($e->getNom()) ?>" required></p>
+    <p>Adresse <input type="text" name="adresse" value="<?= h($e->getAdresse()) ?>" required></p>
+    <p>Code postal <input type="text" name="code_postal" value="<?= h($e->getCodePostal()) ?>"></p>
+    <p>Ville <input type="text" name="ville" value="<?= h($e->getVille()) ?>"></p>
+    <p>Site web (contrôle des doublons) <input type="text" name="site_web" value="<?= h($e->getSiteWeb()) ?>" required></p>
+    <p>Secteur d'activité <input type="text" name="secteur_activite" value="<?= h($e->getSecteurActivite()) ?>"></p>
+    <p>Description <textarea name="description"><?= h($e->getDescription()) ?></textarea></p>
     <?php if (!$id): ?>
         <p>Votre poste dans l'entreprise <input type="text" name="poste" required></p>
     <?php endif; ?>

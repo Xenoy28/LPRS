@@ -19,11 +19,11 @@ require __DIR__ . '/_entete.php';
     <tr><th>Date</th><th>Titre</th><th>Type</th><th>Lieu</th><th>Places</th></tr>
     <?php foreach ($evenements as $e): ?>
         <tr>
-            <td><?= h($date($e->date_debut)) ?></td>
-            <td><a href="index.php?page=evenement&id=<?= (int)$e->id_evenement ?>"><?= h($e->titre) ?></a></td>
-            <td><?= h($e->type_evenement) ?></td>
-            <td><?= h($e->lieu) ?></td>
-            <td><?= $e->nombre_places === null ? 'illimité' : (int)$e->places_prises . ' / ' . (int)$e->nombre_places ?></td>
+            <td><?= h($date($e->getDateDebut())) ?></td>
+            <td><a href="index.php?page=evenement&id=<?= (int)$e->getIdEvenement() ?>"><?= h($e->getTitre()) ?></a></td>
+            <td><?= h($e->getTypeEvenement()) ?></td>
+            <td><?= h($e->getLieu()) ?></td>
+            <td><?= $e->getNombrePlaces() === null ? 'illimité' : (int)$e->getPlacesPrises() . ' / ' . (int)$e->getNombrePlaces() ?></td>
         </tr>
     <?php endforeach; ?>
     <?php if (!$evenements): ?><tr><td colspan="5">Aucun événement.</td></tr><?php endif; ?>
@@ -32,8 +32,8 @@ require __DIR__ . '/_entete.php';
 <h2>Les événements que j'organise</h2>
 <ul>
     <?php foreach ($organises as $e): ?>
-        <li><a href="index.php?page=evenement&id=<?= (int)$e->id_evenement ?>"><?= h($e->titre) ?></a>
-            (<?= h($date($e->date_debut)) ?>)<?= $e->publie ? '' : ' — en attente de publication (il manque un professeur)' ?></li>
+        <li><a href="index.php?page=evenement&id=<?= (int)$e->getIdEvenement() ?>"><?= h($e->getTitre()) ?></a>
+            (<?= h($date($e->getDateDebut())) ?>)<?= $e->getPublie() ? '' : ' — en attente de publication (il manque un professeur)' ?></li>
     <?php endforeach; ?>
     <?php if (!$organises): ?><li>Aucun.</li><?php endif; ?>
 </ul>
@@ -41,8 +41,8 @@ require __DIR__ . '/_entete.php';
 <h2>Mes inscriptions</h2>
 <ul>
     <?php foreach ($inscriptions as $e): ?>
-        <li><a href="index.php?page=evenement&id=<?= (int)$e->id_evenement ?>"><?= h($e->titre) ?></a>
-            (<?= h($date($e->date_debut)) ?>) — <?= h($e->statut_inscription) ?></li>
+        <li><a href="index.php?page=evenement&id=<?= (int)$e->getIdEvenement() ?>"><?= h($e->getTitre()) ?></a>
+            (<?= h($date($e->getDateDebut())) ?>) — <?= h($e->getStatutInscription()) ?></li>
     <?php endforeach; ?>
     <?php if (!$inscriptions): ?><li>Aucune.</li><?php endif; ?>
 </ul>

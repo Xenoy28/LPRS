@@ -31,8 +31,8 @@ class OffreRepository
         $this->bdd->prepare('INSERT INTO offre (id_entreprise, id_auteur, titre, description, missions, type_offre, salaire,
                              lieu, date_publication, date_expiration, etat, profil_cible)
                              VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURDATE(), ?, \'Ouverte\', ?)')
-            ->execute([$o->id_entreprise, $o->id_auteur, $o->titre, $o->description, $o->missions, $o->type_offre,
-                $o->salaire, $o->lieu, $o->date_expiration, $o->profil_cible]);
+            ->execute([$o->getIdEntreprise(), $o->getIdAuteur(), $o->getTitre(), $o->getDescription(), $o->getMissions(), $o->getTypeOffre(),
+                $o->getSalaire(), $o->getLieu(), $o->getDateExpiration(), $o->getProfilCible()]);
         return (int)$this->bdd->lastInsertId();
     }
     public function getById($id)
@@ -75,12 +75,12 @@ class OffreRepository
     // Accès offre pour utilisateur
     public function peutConsulter(Offre $o, $idUtilisateur, $role)
     {
-        if ((int)$o->id_auteur === (int)$idUtilisateur) {
+        if ((int)$o->getIdAuteur() === (int)$idUtilisateur) {
             return true;
         }
-        if ($o->id_entreprise) {
+        if ($o->getIdEntreprise()) {
             $r = $this->bdd->prepare('SELECT COUNT(*) FROM appartient_entreprise WHERE id_entreprise = ? AND id_utilisateur = ?');
-            $r->execute([$o->id_entreprise, $idUtilisateur]);
+            $r->execute([$o->getIdEntreprise(), $idUtilisateur]);
             if ($r->fetchColumn() > 0) {
                 return true;
             }
@@ -88,14 +88,14 @@ class OffreRepository
         if ($role === 'professeur') {
             return true;
         }
-        return ($role === 'etudiant' || $role === 'alumni') && ($o->profil_cible === 'tous' || $o->profil_cible === $role);
+        return ($role === 'etudiant' || $role === 'alumni') && ($o->getProfilCible() === 'tous' || $o->getProfilCible() === $role);
     }
     public function modifier(Offre $o)
     {
         $this->bdd->prepare('UPDATE offre SET id_entreprise = ?, titre = ?, description = ?, missions = ?, type_offre = ?,
                              salaire = ?, lieu = ?, date_expiration = ?, profil_cible = ? WHERE id_offre = ?')
-            ->execute([$o->id_entreprise, $o->titre, $o->description, $o->missions, $o->type_offre, $o->salaire,
-                $o->lieu, $o->date_expiration, $o->profil_cible, $o->id_offre]);
+            ->execute([$o->getIdEntreprise(), $o->getTitre(), $o->getDescription(), $o->getMissions(), $o->getTypeOffre(), $o->getSalaire(),
+                $o->getLieu(), $o->getDateExpiration(), $o->getProfilCible(), $o->getIdOffre()]);
     }
 
     // Statut de l'offre

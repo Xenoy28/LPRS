@@ -20,12 +20,12 @@ require __DIR__ . '/_entete.php';
 <h2>Prochains événements</h2>
 <?php foreach ($prochains as $e): ?>
     <div class="carte">
-        <div class="meta"><?= date('d/m/Y H:i', strtotime($e->date_debut)) ?> – <?= htmlspecialchars($e->lieu) ?></div>
+        <div class="meta"><?= date('d/m/Y H:i', strtotime($e->getDateDebut())) ?> – <?= htmlspecialchars($e->getLieu()) ?></div>
         <h3>
             <?php if ($connecte && in_array($_SESSION['user_role'], MEMBRES)): ?>
-                <a href="index.php?page=evenement&id=<?= (int)$e->id_evenement ?>"><?= htmlspecialchars($e->titre) ?></a>
+                <a href="index.php?page=evenement&id=<?= (int)$e->getIdEvenement() ?>"><?= htmlspecialchars($e->getTitre()) ?></a>
             <?php else: ?>
-                <?= htmlspecialchars($e->titre) ?>
+                <?= htmlspecialchars($e->getTitre()) ?>
             <?php endif; ?>
         </h3>
     </div>

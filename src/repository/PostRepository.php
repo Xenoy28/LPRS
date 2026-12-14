@@ -27,19 +27,19 @@ class PostRepository
         return array_map(function ($l) { return new Post($l); }, $r->fetchAll(PDO::FETCH_ASSOC));
     }
 
-    public function parId($id)
+    public function getById($id)
     {
         return $this->lire(self::SELECT . 'WHERE p.id_post = ?', [$id])[0] ?? null;
     }
 
-    public function compterParCanal($idCanal)
+    public function nombreParCanal($idCanal)
     {
         $r = $this->bdd->prepare('SELECT COUNT(*) FROM post WHERE id_canal = ?');
         $r->execute([$idCanal]);
         return (int)$r->fetchColumn();
     }
 
-    public function listerParCanal($idCanal, $limite, $decalage)
+    public function listeParCanal($idCanal, $limite, $decalage)
     {
         return $this->lire(self::SELECT . 'WHERE p.id_canal = ? ORDER BY p.date_publication DESC
             LIMIT ' . (int)$limite . ' OFFSET ' . (int)$decalage, [$idCanal]);

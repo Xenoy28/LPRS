@@ -1,5 +1,9 @@
 <?php
-// Session + contrôle d'accès des pages "membres" (étudiant, alumni, partenaire, professeur).
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+    'secure'   => !empty($_SERVER['HTTPS']),
+]);
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

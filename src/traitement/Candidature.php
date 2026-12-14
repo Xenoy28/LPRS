@@ -1,7 +1,5 @@
 <?php
 
-use repository\CandidatureRepository;
-
 require_once __DIR__ . '/../garde.php';
 require_once __DIR__ . '/../repository/OffreRepository.php';
 require_once __DIR__ . '/../repository/CandidatureRepository.php';
@@ -37,7 +35,7 @@ if ($action === 'postuler') {
     if (!$offre || !$offres->peutConsulter($offre, $idUser, $role)) {
         retour('offres', 'Offre introuvable.', 'erreur');
     }
-    if ($offre->etat !== 'Ouverte') {
+    if ($offre->getEtat() !== 'Ouverte') {
         retour('offre&id=' . $idOffre, 'Cette offre est clôturée.', 'erreur');
     }
     if ($motivation === '') {
