@@ -1,0 +1,5 @@
+# Bloque l'accès web aux fichiers sensibles (base SQL, journaux, fichiers de config, dépôt git)
+<FilesMatch "(\.(sql|log|md|iml|xml)$|^\.)">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.(git|idea)

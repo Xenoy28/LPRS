@@ -24,9 +24,12 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 $repo = new UtilisateurRepository();
 $user = $repo->getUtilisateurByEmail($email);
-if ($user) {
+$base = urlSite();
+if ($user && $base === '') {
+    error_log('LPRS : src/config_site.php manquant, email de réinitialisation non envoyé.');
+} elseif ($user) {
     $jeton = $repo->creerJetonReinitialisation($user->getIdUtilisateur());
-    $lien = urlSite() . '/index.php?page=reinitialiser&id=' . $user->getIdUtilisateur() . '&jeton=' . $jeton;
+    $lien = $base . '/index.php?page=reinitialiser&id=' . $user->getIdUtilisateur() . '&jeton=' . $jeton;
     Mail::envoyer($email, 'Réinitialisation de votre mot de passe',
         "Bonjour,\n\nPour choisir un nouveau mot de passe (lien valable 1 heure) :\n$lien\n\n"
         . "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.\n");

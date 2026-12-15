@@ -11,6 +11,8 @@ if (!(new UtilisateurRepository())->jetonValide($id, $jeton)) {
     exit;
 }
 
+header('Referrer-Policy: no-referrer'); // le jeton est dans l'adresse : ne pas la transmettre à d'autres sites
+
 if (empty($_SESSION['csrf_mdp'])) {
     $_SESSION['csrf_mdp'] = bin2hex(random_bytes(32));
 }
@@ -23,7 +25,7 @@ require __DIR__ . '/_entete.php';
     <input type="hidden" name="id" value="<?= $id ?>">
     <input type="hidden" name="jeton" value="<?= h($jeton) ?>">
 
-    <label for="mot_de_passe">Nouveau mot de passe (6 caractères minimum)</label>
+    <label for="mot_de_passe">Nouveau mot de passe (10 caractères minimum)</label>
     <input type="password" id="mot_de_passe" name="mot_de_passe" required>
 
     <label for="mot_de_passe_confirm">Confirmer le mot de passe</label>

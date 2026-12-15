@@ -25,8 +25,8 @@ if (!$repo->jetonValide($id, $jeton)) {
     header('Location: ../../index.php?page=login&erreur=' . urlencode('Ce lien est invalide ou a expiré. Refaites une demande.'));
     exit;
 }
-if (strlen($mdp) < 6) {
-    header('Location: ' . $retour . urlencode('Le mot de passe doit contenir au moins 6 caractères.'));
+if (strlen($mdp) < 10) {
+    header('Location: ' . $retour . urlencode('Le mot de passe doit contenir au moins 10 caractères.'));
     exit;
 }
 if ($mdp !== $mdpConfirm) {

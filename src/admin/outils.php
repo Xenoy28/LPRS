@@ -1,7 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../garde.php'; // session sécurisée, en-têtes HTTP, expiration
 
 function e($texte)
 {

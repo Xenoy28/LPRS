@@ -12,10 +12,12 @@ require __DIR__ . '/_entete.php';
 ?>
 
 <form method="post" action="src/traitement/Modifier.php">
+    <?= csrf_champ() ?>
     <p>Nom <input type="text" name="nom" value="<?= $h($user->getNomUtilisateur()) ?>"></p>
     <p>Prénom <input type="text" name="prenom" value="<?= $h($user->getPrenomUtilisateur()) ?>"></p>
     <p>Email <input type="email" name="email" value="<?= $h($user->getEmailUtilisateur()) ?>"></p>
-    <p>Nouveau mot de passe (laisser vide pour ne pas changer) <input type="password" name="nouveau_mot_de_passe"></p>
+    <p>Nouveau mot de passe, 10 caractères minimum (laisser vide pour ne pas changer) <input type="password" name="nouveau_mot_de_passe" autocomplete="new-password"></p>
+    <p>Mot de passe actuel (obligatoire pour changer l'email ou le mot de passe) <input type="password" name="mot_de_passe_actuel" autocomplete="current-password"></p>
 
     <?php if ($type === 'etudiant'): ?>
         <p>Promotion <input type="text" name="promotion" value="<?= $h($d['promotion'] ?? '') ?>"></p>
@@ -41,6 +43,8 @@ require __DIR__ . '/_entete.php';
 </form>
 
 <form method="post" action="src/traitement/Supprimer.php" onsubmit="return confirm('Supprimer définitivement votre compte ?');">
+    <?= csrf_champ() ?>
+    <p>Votre mot de passe (obligatoire pour supprimer le compte) <input type="password" name="mot_de_passe" required autocomplete="current-password"></p>
     <p><button type="submit">Supprimer mon compte</button></p>
 </form>
 

@@ -25,8 +25,8 @@ if (empty($nom) || empty($prenom) || empty($email) || empty($mdp) || empty($role
     $erreur = 'Profil invalide.';
 } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $erreur = 'L\'adresse email n\'est pas valide.';
-} elseif (strlen($mdp) < 6) {
-    $erreur = 'Le mot de passe doit contenir au moins 6 caractères.';
+} elseif (strlen($mdp) < 10) {
+    $erreur = 'Le mot de passe doit contenir au moins 10 caractères.';
 } elseif ($mdp !== $mdpConfirm) {
     $erreur = 'Les mots de passe ne correspondent pas.';
 } else {

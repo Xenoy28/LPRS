@@ -59,7 +59,11 @@ class Mail
 
     private static function journaliser($destinataire, $sujet, $corps, $raison)
     {
+        // Le corps contient des liens secrets (réinitialisation de mot de passe) :
+        // on ne l'écrit que sur un poste de développement local.
+        $local = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+        $contenu = $local ? $corps : '(contenu masqué : hors poste local)';
         file_put_contents(__DIR__ . '/../../mails.log',
-            date('Y-m-d H:i:s') . " | A : $destinataire | $sujet | ($raison)\n$corps\n----\n", FILE_APPEND);
+            date('Y-m-d H:i:s') . " | A : $destinataire | $sujet | ($raison)\n$contenu\n----\n", FILE_APPEND);
     }
 }

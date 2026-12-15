@@ -1,6 +1,6 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/../garde.php';
 require_once __DIR__ . '/../repository/UtilisateurRepository.php';
 require_once __DIR__ . '/../repository/FormationRepository.php';
 
@@ -8,6 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_SESSION['user_id'])) {
     header('Location: ../../index.php?page=login');
     exit;
 }
+csrf_exiger();
 
 $repo = new UtilisateurRepository();
 $user = $repo->getById($_SESSION['user_id']);
@@ -20,6 +21,8 @@ $nom = trim($_POST['nom'] ?? '');
 $prenom = trim($_POST['prenom'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $nouveauMdp = $_POST['nouveau_mot_de_passe'] ?? '';
+$mdpActuel = $_POST['mot_de_passe_actuel'] ?? '';
+$emailChange = $email !== $user->getEmailUtilisateur();
 $erreur = '';
 $details = $user->getDetails();
 $formationsChoisies = [];
@@ -30,8 +33,10 @@ if (empty($nom) || empty($prenom) || empty($email)) {
     $erreur = 'L\'adresse email n\'est pas valide.';
 } elseif ($repo->emailExiste($email, $user->getIdUtilisateur())) {
     $erreur = 'Cette adresse email est déjà utilisée.';
-} elseif ($nouveauMdp !== '' && strlen($nouveauMdp) < 6) {
-    $erreur = 'Le mot de passe doit contenir au moins 6 caractères.';
+} elseif ($nouveauMdp !== '' && strlen($nouveauMdp) < 10) {
+    $erreur = 'Le mot de passe doit contenir au moins 10 caractères.';
+} elseif (($emailChange || $nouveauMdp !== '') && !password_verify($mdpActuel, $user->getMdpUtilisateur())) {
+    $erreur = 'Le mot de passe actuel est incorrect.';
 } elseif ($user->getTypeProfil() !== 'gestionnaire') {
     foreach (UtilisateurRepository::COLONNES[$user->getTypeProfil()] as $champ) {
         $details[$champ] = trim($_POST[$champ] ?? '');
