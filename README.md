@@ -14,10 +14,9 @@ Plateforme du lycée Robert Schuman pour les anciens élèves (alumni), les étu
 
 ## Prérequis
 
-- PHP 8 (testé avec 8.3) avec les extensions `pdo_mysql` et `mbstring`
-- MySQL 8 (l'export SQL vient de MySQL 9.1)
-- Un serveur local : WampServer, XAMPP, ou le serveur intégré de PHP
-
+- PHP 8 
+- MySQL 8 
+- Un serveur local : WampServer
 ## Installation
 
 1. Cloner le dépôt.
