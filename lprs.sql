@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : mar. 03 nov. 2026 à 10:55
--- Version du serveur : 9.1.0
--- Version de PHP : 8.3.14
+-- Généré le : mar. 15 déc. 2026 à 08:23
+-- Version du serveur : 8.4.7
+-- Version de PHP : 8.3.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -282,7 +282,14 @@ CREATE TABLE IF NOT EXISTS `message_contact` (
   `message` text NOT NULL,
   `date_envoi` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_message`)
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Déchargement des données de la table `message_contact`
+--
+
+INSERT INTO `message_contact` (`id_message`, `nom`, `email`, `sujet`, `message`, `date_envoi`) VALUES
+(3, 'Dylan Matias', 'D.Matias@lprs.fr', 'TEST', 'j\'espere ça fonctionne', '2026-11-03 12:02:19');
 
 -- --------------------------------------------------------
 
@@ -489,6 +496,23 @@ CREATE TABLE IF NOT EXISTS `sujets` (
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `tentative_connexion`
+--
+
+DROP TABLE IF EXISTS `tentative_connexion`;
+CREATE TABLE IF NOT EXISTS `tentative_connexion` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `email` varchar(150) NOT NULL,
+  `ip` varchar(45) NOT NULL,
+  `date_tentative` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `email` (`email`),
+  KEY `ip` (`ip`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `utilisateur`
 --
 
@@ -503,7 +527,7 @@ CREATE TABLE IF NOT EXISTS `utilisateur` (
   `statut_validation` varchar(30) DEFAULT 'En attente',
   PRIMARY KEY (`id_utilisateur`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=MyISAM AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `utilisateur`
